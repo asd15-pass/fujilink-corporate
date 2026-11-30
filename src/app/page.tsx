@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FlowSection } from "@/components/FlowSection";
 import { HeroIllustration } from "@/components/hero/HeroIllustration";
 import { HeroLoader } from "@/components/HeroLoader";
 import { NavLinks, Logo } from "@/components/Header";
@@ -101,13 +102,18 @@ export default function Home() {
           ))}
         </div>
         <MoreLink href="/reason">くわしく見る →</MoreLink>
-        <Link href="/recruit" className="mt-6 flex flex-col overflow-hidden rounded-3xl border-2 border-navy bg-white text-navy hover:text-navy">
+      </Container>
+
+      <FlowSection />
+
+      <Container className="flex flex-col pb-[clamp(56px,7vw,96px)] pt-[clamp(32px,4vw,56px)]">
+        <div className="flex flex-col overflow-hidden rounded-3xl border-2 border-navy bg-white text-navy">
           <div className="rainbow-line h-2.5" />
           <div className="flex flex-wrap items-center justify-between gap-5 px-[clamp(24px,4vw,56px)] py-[clamp(28px,4vw,44px)]">
             <p className="text-[clamp(20px,2.4vw,28px)] font-black">一緒に街をつくる仲間を募集しています</p>
-            <span className="rounded-full bg-green px-6 py-3 text-[15px] font-bold text-white">採用情報へ →</span>
+            <Link href="/recruit" className="btn btn-green rounded-full px-6 py-3 text-[15px] font-bold">採用情報へ →</Link>
           </div>
-        </Link>
+        </div>
       </Container>
     </>
   );

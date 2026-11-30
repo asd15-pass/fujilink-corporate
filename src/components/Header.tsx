@@ -26,7 +26,7 @@ export function NavLinks({ active, className = "" }: { active?: string; classNam
           {n.label}
         </Link>
       ))}
-      <Link href="/contact" className="rounded-full bg-accent px-[22px] py-[11px] text-white hover:text-white hover:opacity-90">
+      <Link href="/contact" className="btn btn-accent rounded-full px-[22px] py-[11px]">
         お問い合わせ
       </Link>
     </nav>
@@ -89,7 +89,7 @@ export function Header() {
                 {n.label}
               </Link>
             ))}
-            <Link href="/contact" onClick={() => setOpen(false)} className="mt-8 rounded-full bg-accent py-4 text-center text-white hover:text-white">
+            <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-accent mt-8 rounded-full py-[16px] text-center">
               お問い合わせ
             </Link>
           </nav>

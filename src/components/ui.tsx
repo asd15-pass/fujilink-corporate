@@ -26,7 +26,7 @@ export function SectionHeading({ children, as: Tag = "h2", small = false }: { en
 
 export function MoreLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
-    <Link href={href} className={`self-center rounded-full bg-navy px-7 py-[13px] text-[15px] font-bold text-white hover:text-white hover:opacity-90 ${className}`}>
+    <Link href={href} className={`btn btn-navy self-center rounded-full px-7 py-[13px] text-[15px] font-bold ${className}`}>
       {children}
     </Link>
   );

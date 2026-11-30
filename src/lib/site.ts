@@ -229,6 +229,10 @@ export const COMPANY = {
   address: "埼玉県草加市八幡町1168-13",
   tel: "048-633-9656",
   hours: "9:00〜18:00",
+  salesOffice: {
+    zip: "〒340-0053",
+    address: "埼玉県草加市旭町3丁目4-15 青木ビル101",
+  },
 };
 
 export const SITE_URL = "https://fujilink.co.jp";

@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Container, PageHero, SectionHeading } from "@/components/ui";
+import { Container, PageHero } from "@/components/ui";
+import { FlowSection } from "@/components/FlowSection";
 import { asset } from "@/lib/paths";
 import { SERVICES } from "@/lib/site";
 
 export const metadata: Metadata = { title: "事業案内" };
-
-const FLOW = [
-  { t: "お問い合わせ", d: "まずはフォームかお電話でお気軽にご相談ください。", link: { href: "/contact", label: "お問い合わせはこちら →" } },
-  { t: "ヒアリング・お見積り", d: "ご要望・ご予算・スケジュールをお伺いし、最適なプランとお見積りをご提案します。" },
-  { t: "設計・施工", d: "設計から施工まで、一つの窓口で一貫して対応します。進捗は随時ご報告しながら進めるのでご安心ください。" },
-  { t: "アフターフォロー", d: "施工後の修繕・メンテナンスもお任せください。作って終わりではなく、末永くお店づくりのパートナーとしてお付き合いします。", link: { href: "/works", label: "施工実績を見る →" } },
-];
 
 export default function ServicePage() {
   return (
@@ -57,32 +51,14 @@ export default function ServicePage() {
                   <span key={it} className="rounded-md px-2.5 py-[5px] text-xs font-bold text-sub" style={{ background: s.tint }}>{it}</span>
                 ))}
               </div>
-              <Link href={s.tag ? `/works?tag=${encodeURIComponent(s.tag)}` : "/works"} className="self-start border-b-[1.5px] pb-[3px] text-sm font-bold text-navy" style={{ borderColor: s.color }}>
+              <Link href={s.tag ? `/works?tag=${encodeURIComponent(s.tag)}` : "/works"} className="link-tint self-start border-b-[1.5px] pb-[3px] text-sm font-bold text-navy" style={{ "--tint": s.color } as React.CSSProperties}>
                 {s.name}の実績を見る →
               </Link>
             </div>
           </section>
         ))}
       </Container>
-      <div className="bg-beige">
-        <Container className="flex flex-col gap-8 py-[clamp(56px,7vw,96px)]">
-          <SectionHeading en="FLOW" small>ご依頼の流れ</SectionHeading>
-          <ol className="grid gap-4 md:grid-cols-4">
-            {FLOW.map((f, i) => (
-              <li key={f.t} className="flex flex-col gap-2 rounded-[20px] border-2 border-line bg-white px-[22px] pb-6 pt-[22px]">
-                <span className="font-en text-[13px] font-bold text-label">STEP {i + 1}</span>
-                <span className="text-base font-bold">{f.t}</span>
-                <span className="text-sm leading-[1.8] text-sub">{f.d}</span>
-                {f.link && (
-                  <Link href={f.link.href} className="mt-1 self-start border-b-[1.5px] border-navy pb-0.5 text-[13px] font-bold text-navy">
-                    {f.link.label}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </div>
+      <FlowSection />
     </>
   );
 }

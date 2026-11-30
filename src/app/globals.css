@@ -17,11 +17,25 @@
   --color-footer: #1f222a;
   --color-footer-line: #2b2f3a;
   --color-accent: #e7373e;
+  --color-accent-hover: #c82a30;
+  --color-navy-hover: #1a1d26;
+  --color-yellow-hover: #e3b800;
+  --color-green-hover: #3a9a3d;
   --color-disabled: #a9b3bd;
   --color-yellow: #f8cc03;
   --color-green: #48b14b;
   --font-sans: var(--font-zen), sans-serif;
   --font-en: var(--font-montserrat), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -322,6 +336,47 @@ a:hover {
 
 .section-y {
   padding-block: clamp(56px, 8vw, 104px);
+}
+
+.chip {
+  color: var(--chip-fg);
+  background-color: var(--chip-bg);
+  border-color: var(--chip-bd);
+  transition: border-color 300ms ease-out, background-color 300ms ease-out;
+}
+.chip:hover {
+  color: var(--chip-fg);
+  background-color: var(--chip-hover-bg, var(--chip-bg));
+  border-color: var(--chip-on);
+}
+
+.link-tint {
+  border-color: currentColor;
+}
+.link-tint:hover {
+  color: var(--tint);
+}
+
+/* Colors live here, not in hover:* utilities, because the unlayered a:hover above beats Tailwind's layers.
+   The border is an inset shadow so the button size doesn't change. */
+.btn {
+  --btn-fg: #ffffff;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: inset 0 0 0 2px var(--btn-bg);
+  transition: background-color 300ms ease-out, color 300ms ease-out;
+}
+.btn:hover {
+  background-color: #ffffff;
+  color: var(--btn-hover-fg, var(--btn-bg));
+}
+.btn-accent { --btn-bg: var(--color-accent); }
+.btn-navy { --btn-bg: var(--color-navy); }
+.btn-green { --btn-bg: var(--color-green); }
+.btn-yellow {
+  --btn-bg: var(--color-yellow);
+  --btn-fg: var(--color-navy);
+  --btn-hover-fg: #c4a000;
 }
 
 @media (prefers-reduced-motion: reduce) {

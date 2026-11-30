@@ -12,7 +12,7 @@ export function Footer() {
         </div>
         <nav className="flex flex-wrap content-start gap-x-5 gap-y-2.5 text-[13px] font-bold">
           {FOOTER_NAV.map(n => (
-            <Link key={n.label} href={n.href} className="text-[#c9ccd3]">
+            <Link key={n.label} href={n.href} className="text-[#c9ccd3] transition-colors duration-300 ease-out hover:text-white!">
               {n.label}
             </Link>
           ))}
