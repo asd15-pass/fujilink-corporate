@@ -4,15 +4,26 @@ import { COMPANY } from "@/lib/site";
 
 export const metadata: Metadata = { title: "会社概要" };
 
-const PROFILE = [
+const PROFILE: [string, React.ReactNode][] = [
   ["会社名", "株式会社FUJI LINK"],
-  ["所在地", `${COMPANY.zip} ${COMPANY.address}`],
+  [
+    "所在地",
+    <div key="addr" className="flex flex-col gap-2.5">
+      <div>
+        <p className="text-xs font-bold text-label">本社</p>
+        <p>{COMPANY.zip} {COMPANY.address}</p>
+      </div>
+      <div>
+        <p className="text-xs font-bold text-label">営業事務所</p>
+        <p>{COMPANY.salesOffice.zip} {COMPANY.salesOffice.address}</p>
+      </div>
+    </div>,
+  ],
   ["設立", "2022年10月"],
   ["代表者", "藤田 稜"],
   ["資本金", "300万円"],
   ["事業内容", "内外装工事／看板・サイン／店舗ディスプレイ／設計／イベント企画・提案／施工・修繕"],
   ["許認可・登録", "［建設業許可番号など。要確認］"],
-  ["電話番号", COMPANY.tel],
 ];
 
 export default function CompanyPage() {

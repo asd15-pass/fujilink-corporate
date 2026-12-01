@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { CtaBand } from "@/components/CtaBand";
 import { Footer } from "@/components/Footer";
+import { MobileContactBar } from "@/components/MobileContactBar";
 import "./globals.css";
 
 // Zen Maru Gothic cut to the characters the site uses (scripts/subset-fonts.mjs): one file per weight, so the
@@ -35,12 +36,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja" className={`${zen.variable} ${montserrat.variable} antialiased`}>
+    <html lang="ja" data-scroll-behavior="smooth" className={`${zen.variable} ${montserrat.variable} antialiased`}>
       <body className="flex min-h-screen flex-col font-sans">
         <Header />
         <main className="flex-1">{children}</main>
         <CtaBand />
         <Footer />
+        <MobileContactBar />
       </body>
     </html>
   );

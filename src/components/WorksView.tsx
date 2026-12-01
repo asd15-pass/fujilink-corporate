@@ -14,8 +14,8 @@ const GROUPS: Group[] = [
 ];
 
 const chipCls = {
-  ind: (on: boolean) => `rounded-lg px-4 py-[7px] ${on ? "border-[#f08a4b] bg-[#f08a4b] text-white hover:text-white" : "border-[#f6c9a5] bg-[#fdeadb] text-[#7a3f12]"}`,
-  tag: (on: boolean) => `rounded-full px-3 py-[7px] ${on ? "border-[#00b8ee] bg-[#00b8ee] text-white hover:text-white" : "border-line-2 bg-white text-ink"}`,
+  ind: (on: boolean) => `rounded-lg px-4 py-[7px] [--chip-on:#f08a4b] ${on ? "[--chip-bg:#f08a4b] [--chip-fg:#fff] [--chip-bd:#f08a4b]" : "[--chip-bg:#fdeadb] [--chip-hover-bg:#fad3b5] [--chip-fg:#7a3f12] [--chip-bd:#f6c9a5]"}`,
+  tag: (on: boolean) => `rounded-full px-3 py-[7px] [--chip-on:#00b8ee] ${on ? "[--chip-bg:#00b8ee] [--chip-fg:#fff] [--chip-bd:#00b8ee]" : "[--chip-bg:#fff] [--chip-hover-bg:#dcf4fc] [--chip-fg:var(--color-ink)] [--chip-bd:var(--color-line-2)]"}`,
 };
 
 export function worksHref(q: WorksQuery, page = 1) {
@@ -45,8 +45,8 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
       <div className="flex flex-col rounded-[20px] border-2 border-line bg-white p-[clamp(18px,2.4vw,28px)]">
         {GROUPS.map((g, gi) => (
           <div key={g.key} className={`flex flex-col gap-x-4 gap-y-2.5 md:flex-row md:items-start ${gi ? "border-t border-dashed border-line-2 pt-4" : "pb-4"}`}>
-            <div className="flex w-[76px] shrink-0 flex-row items-center gap-2 md:flex-col md:items-start md:gap-1 md:pt-1">
-              <span className="rounded px-2 py-0.5 text-xs font-bold text-white" style={{ background: g.badge }}>{g.label}</span>
+            <div className="flex shrink-0 flex-row items-center gap-2 md:w-[76px] md:flex-col md:items-start md:gap-1 md:pt-1">
+              <span className="whitespace-nowrap rounded px-2 py-0.5 text-xs font-bold text-white" style={{ background: g.badge }}>{g.label}</span>
               <span className="text-[11px] leading-snug text-label">{g.note}</span>
             </div>
             <div className="flex flex-1 flex-wrap gap-2">
@@ -58,7 +58,7 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
                     href={worksHref(toggle(g.key, t))}
                     scroll={false}
                     aria-pressed={on}
-                    className={`border-[1.5px] text-[13px] font-bold ${chipCls[g.key](on)}`}
+                    className={`chip border-[1.5px] text-[13px] font-bold ${chipCls[g.key](on)}`}
                   >
                     {g.key === "tag" && "# "}{t}
                   </Link>
@@ -71,7 +71,7 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
           <span>
             全{works.length}件中 <b className="text-[15px] text-navy">{filtered.length}件（{filtered.length ? `${(cur - 1) * PER_PAGE + 1}〜${(cur - 1) * PER_PAGE + shown.length}` : 0}件目）</b> を表示（新着順）
           </span>
-          <Link href="/works" scroll={false} className="border-b border-sub font-bold text-sub">条件をクリア</Link>
+          <Link href="/works" scroll={false} className="border-b border-current font-bold text-sub">条件をクリア</Link>
         </div>
       </div>
 
@@ -96,7 +96,7 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
               href={worksHref(q, p.page)}
               aria-label={p.aria}
               aria-current={p.on ? "page" : undefined}
-              className={`grid size-[42px] place-items-center rounded-full border-[1.5px] font-en text-[15px] font-bold ${p.on ? "border-navy bg-navy text-white hover:text-white" : "border-num bg-white text-ink"}`}
+              className={`chip grid size-[42px] place-items-center rounded-full border-[1.5px] font-en text-[15px] font-bold [--chip-on:var(--color-navy)] ${p.on ? "[--chip-bg:var(--color-navy)] [--chip-fg:#fff] [--chip-bd:var(--color-navy)]" : "[--chip-bg:#fff] [--chip-hover-bg:#f1f2f4] [--chip-fg:var(--color-ink)] [--chip-bd:var(--color-num)]"}`}
             >
               {p.label}
             </Link>
