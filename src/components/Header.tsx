@@ -21,6 +21,7 @@ export function NavLinks({ active, className = "" }: { active?: string; classNam
         <Link
           key={n.label}
           href={n.href}
+          aria-current={active === n.href ? "page" : undefined}
           className={`border-b-2 py-1.5 ${active === n.href ? "border-navy text-navy" : "border-transparent text-ink"}`}
         >
           {n.label}
@@ -36,7 +37,7 @@ export function NavLinks({ active, className = "" }: { active?: string; classNam
 export function Header() {
   const pathname = usePathname();
   const isTop = pathname === "/";
-  const active = pathname.startsWith("/works") ? "/works" : pathname;
+  const active = NAV.find(n => pathname === n.href || pathname.startsWith(`${n.href}/`))?.href;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
