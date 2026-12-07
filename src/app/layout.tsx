@@ -5,7 +5,6 @@ import { Header } from "@/components/Header";
 import { CtaBand } from "@/components/CtaBand";
 import { Footer } from "@/components/Footer";
 import { MobileContactBar } from "@/components/MobileContactBar";
-import { BASE_PATH } from "@/lib/paths";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -30,7 +29,7 @@ const montserrat = Montserrat({
 
 const SITE_TITLE = "株式会社FUJI LINK｜街に彩りを、人につながりを。";
 const SITE_DESCRIPTION = "内外装工事・看板・店舗ディスプレイ・イベントまで、お店づくりをワンストップで。埼玉県草加市の株式会社FUJI LINK。";
-const OGP_IMAGE = { url: `${SITE_URL}${BASE_PATH}/ogp.jpg`, width: 1200, height: 630, alt: "株式会社FUJI LINK" };
+const OGP_IMAGE = { url: `${SITE_URL}/ogp.jpg`, width: 1200, height: 630, alt: "株式会社FUJI LINK" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
