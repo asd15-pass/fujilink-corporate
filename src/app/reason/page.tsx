@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ReasonIcon } from "@/components/ReasonIcon";
-import { Container, PageHero, Placeholder, SectionHeading } from "@/components/ui";
+import { Container, PageHero, SectionHeading } from "@/components/ui";
+import { asset } from "@/lib/paths";
 import { REASONS } from "@/lib/site";
 
 export const metadata: Metadata = { title: "選ばれる理由" };
@@ -23,7 +25,7 @@ const VOICE = [
 export default function ReasonPage() {
   return (
     <>
-      <PageHero en="WHY FUJI LINK" title="選ばれる理由" lead="リード文が入ります。" />
+      <PageHero en="WHY FUJI LINK" title="選ばれる理由" lead={"大切なお店づくりを、なぜFUJI LINKに任せていただけるのか。\n選ばれ続ける3つの理由と、実際のお客様の声をご紹介します。"} />
       <Container className="grid gap-6 py-[clamp(48px,6vw,96px)] md:grid-cols-3">
         {REASONS.map((r, i) => (
           <article key={r.title} className="flex flex-col overflow-hidden rounded-[20px] border-2 border-line bg-white">
@@ -66,10 +68,18 @@ export default function ReasonPage() {
         <SectionHeading en="VOICE" small>お客様の声</SectionHeading>
         <article className="flex flex-col gap-[clamp(24px,3vw,40px)] rounded-[20px] border-2 border-line bg-white p-[clamp(20px,3.4vw,40px)] md:flex-row">
           <div className="flex w-full shrink-0 flex-col gap-2.5 md:w-[360px]">
-            <Placeholder label="［施工写真：外観］" className="aspect-[4/3] rounded-[20px]" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
+              <Image src={asset("/works/002-sub3.webp")} alt="Your Gymの突き出しフラッグ看板" fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
+            </div>
             <div className="grid grid-cols-2 gap-2.5">
-              <Placeholder label="［施工写真］" className="aspect-square rounded-2xl" />
-              <Placeholder label="［施工写真］" className="aspect-square rounded-2xl" />
+              {[
+                ["/works/002-sub2.webp", "ベランダに取り付けた特注の金属器具"],
+                ["/works/002-sub1.webp", "窓シートを施工したビル外観"],
+              ].map(([src, alt]) => (
+                <div key={src} className="relative aspect-square overflow-hidden rounded-2xl">
+                  <Image src={asset(src)} alt={alt} fill sizes="(min-width: 768px) 175px, 50vw" className="object-cover" />
+                </div>
+              ))}
             </div>
           </div>
           <div className="flex min-w-0 flex-1 flex-col">

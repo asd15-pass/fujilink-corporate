@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Container, PageHero, Placeholder, SectionHeading } from "@/components/ui";
+import Image from "next/image";
+import { Container, PageHero, SectionHeading } from "@/components/ui";
+import { asset } from "@/lib/paths";
 import { COMPANY } from "@/lib/site";
 
 export const metadata: Metadata = { title: "会社概要" };
@@ -26,17 +28,34 @@ const PROFILE: [string, React.ReactNode][] = [
   ["許認可・登録", "［建設業許可番号など。要確認］"],
 ];
 
+const MESSAGE = [
+  "はじめまして。株式会社FUJI LINK 代表の藤田 稜です。",
+  "社名の「LINK」には、人と人、お店と街、そしてお客様と私たちをつなぐ存在でありたい、という想いを込めています。",
+  "私たちの仕事は、看板や内装、販促ツールといった「お店の見せ方」をつくることです。けれど本当にお届けしたいのは、モノそのものよりも、そのお店に人が集まり、にぎわいが生まれる瞬間だと考えています。",
+  "社内には営業と設計が在籍し、製作・施工は信頼できる協力会社の皆さまと一つのチームになって進めています。埼玉県草加市を拠点に、いまでは全国のお客様とお仕事をご一緒できるようになりました。「またフジリンクに頼みたい」と言っていただけることが、私たちの何よりの誇りです。いただいた一つのご縁を次のご縁へとつなぎながら、これからも街に彩りを、人につながりを届けてまいります。",
+];
+
 export default function CompanyPage() {
   return (
     <>
-      <PageHero en="COMPANY" title="会社概要" lead="リード文が入ります。" />
+      <PageHero en="COMPANY" title="会社概要" lead={"埼玉県草加市から、全国のお店づくりへ。\n株式会社FUJI LINKの会社情報とアクセスをご案内します。"} />
       <Container className="flex flex-col gap-7 py-[clamp(48px,6vw,96px)]">
         <SectionHeading en="MESSAGE" small>代表挨拶</SectionHeading>
         <div className="flex flex-col items-start gap-[clamp(24px,4vw,56px)] md:flex-row">
-          <Placeholder label="［代表写真］" className="aspect-[4/5] w-full shrink-0 rounded-[20px] md:w-80" />
+          <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-[20px] md:w-80">
+            <Image
+              src={asset("/company/ceo.webp")}
+              alt="代表取締役 藤田 稜"
+              fill
+              sizes="(min-width: 768px) 320px, 100vw"
+              className="object-cover"
+            />
+          </div>
           <div className="flex min-w-0 flex-1 flex-col gap-[18px]">
-            <p className="text-[clamp(20px,2.2vw,26px)] font-bold leading-[1.6] text-navy">見出しが入ります</p>
-            <p className="text-[15px] leading-loose text-sub">代表メッセージが入ります。草加・埼玉への想いなど。</p>
+            <p className="text-[clamp(20px,2.2vw,26px)] font-bold leading-[1.6] text-navy">人と人、お店と街を<span className="inline-block">「リンク(つなぐ)」</span>する会社として。</p>
+            {MESSAGE.map(t => (
+              <p key={t} className="text-[15px] leading-loose text-sub">{t}</p>
+            ))}
             <p className="flex flex-col gap-0.5 self-end text-right">
               <span className="text-[13px] text-sub">株式会社FUJI LINK 代表取締役</span>
               <span className="text-lg font-bold">藤田 稜</span>
