@@ -5,6 +5,8 @@ import { Header } from "@/components/Header";
 import { CtaBand } from "@/components/CtaBand";
 import { Footer } from "@/components/Footer";
 import { MobileContactBar } from "@/components/MobileContactBar";
+import { BASE_PATH } from "@/lib/paths";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Zen Maru Gothic cut to the characters the site uses (scripts/subset-fonts.mjs): one file per weight, so the
@@ -26,12 +28,31 @@ const montserrat = Montserrat({
   subsets: ["latin"],
 });
 
+const SITE_TITLE = "株式会社FUJI LINK｜街に彩りを、人につながりを。";
+const SITE_DESCRIPTION = "内外装工事・看板・店舗ディスプレイ・イベントまで、お店づくりをワンストップで。埼玉県草加市の株式会社FUJI LINK。";
+const OGP_IMAGE = { url: `${SITE_URL}${BASE_PATH}/ogp.jpg`, width: 1200, height: 630, alt: "株式会社FUJI LINK" };
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "株式会社FUJI LINK｜街に彩りを、人につながりを。",
+    default: SITE_TITLE,
     template: "%s｜株式会社FUJI LINK",
   },
-  description: "内外装工事・看板・サイン・店舗ディスプレイ・設計・イベント企画・施工修繕まで、お店づくりをワンストップで。株式会社FUJI LINK。",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    siteName: "株式会社FUJI LINK",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OGP_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OGP_IMAGE.url],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

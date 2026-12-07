@@ -372,7 +372,7 @@ export const COMPANY = {
   },
 };
 
-export const SITE_URL = "https://fujilink.co.jp";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://fujilink.co.jp").replace(/\/$/, "");
 
 export const NAV = [
   { label: "事業案内", href: "/service" },
