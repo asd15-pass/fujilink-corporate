@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TagChips } from "@/components/TagChips";
 import { WorkThumb } from "@/components/ui";
 import { INDUSTRIES, WORK_TAGS, type Work } from "@/lib/site";
 
@@ -33,7 +34,21 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
   const cur = Math.min(Math.max(1, page), pages);
   const shown = filtered.slice((cur - 1) * PER_PAGE, cur * PER_PAGE);
 
-  const toggle = (k: keyof WorksQuery, v: string): WorksQuery => ({ ...q, [k]: q[k].includes(v) ? q[k].filter(x => x !== v) : [...q[k], v] });
+  const toggle = (k: keyof WorksQuery, v: string): WorksQuery => {
+    if (q[k].includes(v)) return { ...q, [k]: q[k].filter(x => x !== v) };
+    return { ...q, [k]: k === "tag" ? [v] : [...q[k], v] };
+  };
+
+  const counts = new Map<string, number>();
+  for (const w of works) for (const t of w.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+  const tagItems = WORK_TAGS
+    .map((t, i) => ({ t, i, n: counts.get(t) ?? 0 }))
+    .filter(x => x.n > 0 || q.tag.includes(x.t))
+    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .map(({ t, n }) => {
+      const on = q.tag.includes(t);
+      return { label: t, href: worksHref(toggle("tag", t)), on, className: chipCls.tag(on), primary: n >= 2 };
+    });
 
   const pager: { label: string; page: number; on?: boolean; aria?: string }[] = [];
   if (cur > 1) pager.push({ label: "‹", page: cur - 1, aria: "前のページ" });
@@ -43,31 +58,38 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
   return (
     <>
       <div className="flex flex-col rounded-[20px] border-2 border-line bg-white p-[clamp(18px,2.4vw,28px)]">
-        {GROUPS.map((g, gi) => (
-          <div key={g.key} className={`flex flex-col gap-x-4 gap-y-2.5 md:flex-row md:items-start ${gi ? "border-t border-dashed border-line-2 pt-4" : "pb-4"}`}>
+        {GROUPS.map((g, gi) => {
+          const rowCls = `flex flex-col gap-x-4 gap-y-2.5 md:flex-row md:items-start ${gi ? "border-t border-dashed border-line-2 pt-4" : "pb-4"}`;
+          const header = (
             <div className="flex shrink-0 flex-row items-center gap-2 md:w-[76px] md:flex-col md:items-start md:gap-1 md:pt-1">
               <span className="whitespace-nowrap rounded px-2 py-0.5 text-xs font-bold text-white" style={{ background: g.badge }}>{g.label}</span>
               <span className="text-[11px] leading-snug text-label">{g.note}</span>
             </div>
-            <div className="flex flex-1 flex-wrap gap-2">
-              {g.tags.map(t => {
-                const on = q[g.key].includes(t);
-                return (
-                  <Link
-                    key={t}
-                    href={worksHref(toggle(g.key, t))}
-                    scroll={false}
-                    aria-pressed={on}
-                    className={`chip border-[1.5px] text-[13px] font-bold ${chipCls[g.key](on)}`}
-                  >
-                    {g.key === "tag" && "# "}{t}
-                  </Link>
-                );
-              })}
+          );
+          if (g.key === "tag") return <TagChips key={g.key} items={tagItems} header={header} rowClassName={rowCls} />;
+          return (
+            <div key={g.key} className={rowCls}>
+              {header}
+              <div className="flex flex-1 flex-wrap gap-2">
+                {g.tags.map(t => {
+                  const on = q[g.key].includes(t);
+                  return (
+                    <Link
+                      key={t}
+                      href={worksHref(toggle(g.key, t))}
+                      scroll={false}
+                      aria-pressed={on}
+                      className={`chip border-[1.5px] text-[13px] font-bold ${chipCls[g.key](on)}`}
+                    >
+                      {t}
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5 border-t border-line pt-4 text-[13px] text-sub">
+          );
+        })}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-4 text-[13px] text-sub">
           <span>
             全{works.length}件中 <b className="text-[15px] text-navy">{filtered.length}件（{filtered.length ? `${(cur - 1) * PER_PAGE + 1}〜${(cur - 1) * PER_PAGE + shown.length}` : 0}件目）</b> を表示（新着順）
           </span>
