@@ -38,7 +38,7 @@ const MESSAGE = [
 export default function CompanyPage() {
   return (
     <>
-      <PageHero en="COMPANY" title="会社概要" lead="リード文が入ります。" />
+      <PageHero en="COMPANY" title="会社概要" lead={"埼玉県草加市から、全国のお店づくりへ。\n株式会社FUJI LINKの会社情報とアクセスをご案内します。"} />
       <Container className="flex flex-col gap-7 py-[clamp(48px,6vw,96px)]">
         <SectionHeading en="MESSAGE" small>代表挨拶</SectionHeading>
         <div className="flex flex-col items-start gap-[clamp(24px,4vw,56px)] md:flex-row">

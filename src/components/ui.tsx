@@ -61,7 +61,11 @@ export function PageHero({ title, lead, crumbs = [] }: { en?: string; title: str
         </nav>
         <RainbowDots />
         <h1 className="text-[clamp(28px,3vw,40px)] font-black text-navy">{title}</h1>
-        {lead && <p className="text-[15px] leading-[1.9] text-sub">{lead}</p>}
+        {lead && (
+          <p className="text-[15px] leading-[1.9] text-sub">
+            {lead.split("\n").map(l => <span key={l} className="md:block">{l}</span>)}
+          </p>
+        )}
       </Container>
     </div>
   );

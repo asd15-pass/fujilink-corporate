@@ -23,7 +23,7 @@ const VOICE = [
 export default function ReasonPage() {
   return (
     <>
-      <PageHero en="WHY FUJI LINK" title="選ばれる理由" lead="リード文が入ります。" />
+      <PageHero en="WHY FUJI LINK" title="選ばれる理由" lead={"大切なお店づくりを、なぜFUJI LINKに任せていただけるのか。\n選ばれ続ける3つの理由と、実際のお客様の声をご紹介します。"} />
       <Container className="grid gap-6 py-[clamp(48px,6vw,96px)] md:grid-cols-3">
         {REASONS.map((r, i) => (
           <article key={r.title} className="flex flex-col overflow-hidden rounded-[20px] border-2 border-line bg-white">
