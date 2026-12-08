@@ -25,8 +25,53 @@ const PROFILE: [string, React.ReactNode][] = [
   ["代表者", "藤田 稜"],
   ["資本金", "300万円"],
   ["事業内容", "内外装工事／看板・サイン／店舗ディスプレイ／設計／イベント企画・提案／施工・修繕"],
-  ["許認可・登録", "［建設業許可番号など。要確認］"],
+  ["許認可・登録", <Licenses key="licenses" />],
 ];
+
+const LICENSES: { title: string; items: [string, string[]][] }[] = [
+  {
+    title: "■屋外広告業登録",
+    items: [
+      ["・埼玉県", ["登録番号：埼広（01）第2490号", "登録年月日：2025年3月11日／有効期限：2030年3月10日"]],
+      ["・東京都", ["登録番号：都広 第5050号", "登録年月日：2025年4月7日／有効期限：2030年4月6日"]],
+      ["・神奈川県", ["登録番号：神奈川県屋外広告業登録 第2672号", "登録年月日：2025年3月12日／有効期限：2030年3月12日"]],
+    ],
+  },
+  {
+    title: "■特例屋外広告業届出",
+    items: [
+      ["・さいたま市", ["特例さ広（07）第1060号（届出：2025年4月8日）"]],
+      ["・川口市", ["川口市特例屋外広告業 第585号（届出：2025年4月11日）"]],
+      ["・越谷市", ["越谷市特例屋外広告業 第0797号（登録：2025年4月8日）"]],
+      ["・川越市", ["川越市特例屋外広告業 第1000号（登録：2025年4月9日）"]],
+      ["・横浜市", ["横浜市特例屋外広告業届出 第2868号（届出：2025年3月28日）"]],
+      ["・川崎市", ["川崎市特例屋外広告業届出 第1432号（届出：2025年4月4日）"]],
+      ["・相模原市", ["相模原市特例屋外広告業届出 第1256号（届出：2025年4月7日）"]],
+      ["・横須賀市", ["横須賀市特例屋外広告業届出 第1089号（届出：2025年4月8日）"]],
+    ],
+  },
+];
+
+function Licenses() {
+  return (
+    <div className="flex flex-col gap-4">
+      {LICENSES.map(g => (
+        <div key={g.title} className="flex flex-col gap-1.5">
+          <p className="font-bold">{g.title}</p>
+          <ul className="flex flex-col gap-1.5">
+            {g.items.map(([name, lines]) => (
+              <li key={name} className="grid gap-x-3 md:grid-cols-[7em_1fr]">
+                <span className="font-bold text-sub">{name}</span>
+                <span>{lines.map(l => <span key={l} className="block">{l}</span>)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p className="text-[13px] text-sub">※登録者：株式会社FUJI LINK（埼玉県草加市八幡町1168-13）</p>
+    </div>
+  );
+}
 
 const MESSAGE = [
   "はじめまして。株式会社FUJI LINK 代表の藤田 稜です。",
