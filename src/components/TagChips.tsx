@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 export type TagChip = { label: string; href: string; on: boolean; className: string; primary: boolean };
 
-const ROWS_H = 80;
+const ROWS_H = 68;
 
 export function TagChips({ items, header, rowClassName }: { items: TagChip[]; header: React.ReactNode; rowClassName: string }) {
   const [open, setOpen] = useState(() => items.some(t => t.on && !t.primary));
@@ -36,7 +36,7 @@ export function TagChips({ items, header, rowClassName }: { items: TagChip[]; he
         <div
           ref={box}
           id="work-tags"
-          className={`relative flex flex-1 flex-wrap gap-2 ${open ? "" : "max-h-[80px] overflow-hidden"}`}
+          className={`relative flex flex-1 flex-wrap gap-2 ${open ? "" : "max-h-[68px] overflow-hidden"}`}
         >
           {shown.map(t => (
             <Link
@@ -44,7 +44,7 @@ export function TagChips({ items, header, rowClassName }: { items: TagChip[]; he
               href={t.href}
               scroll={false}
               aria-pressed={t.on}
-              className={`chip inline-flex h-9 items-center border-[1.5px] text-[13px] font-bold ${t.className}`}
+              className={`chip inline-flex h-[30px] items-center border-[1.5px] text-[13px] font-bold ${t.className}`}
             >
               # {t.label}
             </Link>

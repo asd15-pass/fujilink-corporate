@@ -51,7 +51,7 @@ export default function ServicePage() {
                   <span key={it} className="rounded-md px-2.5 py-[5px] text-xs font-bold text-sub" style={{ background: s.tint }}>{it}</span>
                 ))}
               </div>
-              <Link href={s.tag ? `/works?tag=${encodeURIComponent(s.tag)}` : "/works"} className="link-tint self-start border-b-[1.5px] pb-[3px] text-sm font-bold text-navy" style={{ "--tint": s.color } as React.CSSProperties}>
+              <Link href={`/works?cat=${encodeURIComponent(s.name)}`} className="link-tint self-start border-b-[1.5px] pb-[3px] text-sm font-bold text-navy" style={{ "--tint": s.color } as React.CSSProperties}>
                 {s.name}の実績を見る →
               </Link>
             </div>
