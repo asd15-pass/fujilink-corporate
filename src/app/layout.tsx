@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { CtaBand } from "@/components/CtaBand";
 import { Footer } from "@/components/Footer";
 import { MobileContactBar } from "@/components/MobileContactBar";
-import { SITE_URL } from "@/lib/site";
+import { IS_PRODUCTION, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Zen Maru Gothic cut to the characters the site uses (scripts/subset-fonts.mjs): one file per weight, so the
@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     template: "%s｜株式会社FUJI LINK",
   },
   description: SITE_DESCRIPTION,
+  ...(IS_PRODUCTION ? {} : { robots: { index: false, follow: false } }),
   openGraph: {
     type: "website",
     locale: "ja_JP",

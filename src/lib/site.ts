@@ -554,7 +554,9 @@ export const COMPANY = {
   },
 };
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://fujilink.co.jp").replace(/\/$/, "");
+const PRODUCTION_URL = "https://fujilink.co.jp";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_URL).replace(/\/$/, "");
+export const IS_PRODUCTION = SITE_URL === PRODUCTION_URL;
 
 export const NAV = [
   { label: "事業案内", href: "/service" },
