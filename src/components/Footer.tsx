@@ -8,7 +8,6 @@ export function Footer() {
         <div className="flex flex-col gap-1 text-[13px] leading-[1.7]">
           <p className="text-[15px] font-bold text-white">{COMPANY.name}</p>
           <p>{COMPANY.zip} {COMPANY.address}</p>
-          <p>TEL：{COMPANY.tel}（受付時間 {COMPANY.hours}）</p>
         </div>
         <nav className="flex flex-wrap content-start gap-x-5 gap-y-2.5 text-[13px] font-bold">
           {FOOTER_NAV.map(n => (

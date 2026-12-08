@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 const FIELDS = [
@@ -11,6 +11,7 @@ const FIELDS = [
   { name: "tel", label: "電話番号", required: false, placeholder: "000-0000-0000", type: "tel", autoComplete: "tel" },
 ];
 const KINDS = ["施工のご相談", "お見積り依頼", "採用について", "その他"];
+const KIND_PARAMS: Record<string, number> = { recruit: 2 };
 
 function Badge({ required }: { required: boolean }) {
   return required
@@ -20,9 +21,14 @@ function Badge({ required }: { required: boolean }) {
 
 const inputCls = "rounded-[10px] border-[1.5px] border-input bg-base px-3.5 text-[15px] text-ink outline-none focus:border-navy";
 
-export function ContactForm() {
+export function ContactFormFromQuery() {
+  const kind = useSearchParams().get("kind");
+  return <ContactForm key={kind} initialKind={KIND_PARAMS[kind ?? ""] ?? 0} />;
+}
+
+export function ContactForm({ initialKind = 0 }: { initialKind?: number }) {
   const router = useRouter();
-  const [kind, setKind] = useState(0);
+  const [kind, setKind] = useState(initialKind);
   const [agree, setAgree] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 

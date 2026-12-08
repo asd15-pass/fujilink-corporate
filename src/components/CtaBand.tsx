@@ -8,7 +8,7 @@ export function CtaBand() {
         <Link href="/contact" className="btn btn-accent whitespace-nowrap rounded-full px-[clamp(20px,2.5vw,36px)] py-[15px] font-bold">
           お問い合わせ
         </Link>
-        <Link href="/recruit" className="btn btn-yellow whitespace-nowrap rounded-full px-[clamp(20px,2.5vw,36px)] py-[15px] font-bold">
+        <Link href="/contact?kind=recruit#form" className="btn btn-yellow whitespace-nowrap rounded-full px-[clamp(20px,2.5vw,36px)] py-[15px] font-bold">
           採用エントリー
         </Link>
       </div>
