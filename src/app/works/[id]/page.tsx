@@ -23,7 +23,7 @@ export default async function WorkDetailPage({ params }: PageProps<"/works/[id]"
   const related = WORKS.filter(w => w.id !== work.id && w.tags.some(t => work.tags.includes(t))).slice(0, 3);
   const outline = [
     ["業種", work.industry],
-    ["カテゴリ", work.category],
+    ["カテゴリ", work.categories.join("／")],
     ["施工内容", work.tags.join("／")],
     ["概要", work.description],
   ];
@@ -33,7 +33,6 @@ export default async function WorkDetailPage({ params }: PageProps<"/works/[id]"
       <PageHero en="WORKS" title={work.title} lead={work.industry} crumbs={[{ label: "施工実績", href: "/works" }]} />
       <Container className="flex flex-col gap-[clamp(40px,5vw,56px)] pb-[clamp(64px,8vw,104px)] pt-[clamp(40px,5vw,72px)]">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1.5 font-en text-[13px] font-semibold text-label">{work.date}</span>
           <span className="rounded-full bg-navy px-3 py-1 text-xs font-bold text-white">{work.industry}</span>
         </div>
         <div className="flex flex-col gap-4">

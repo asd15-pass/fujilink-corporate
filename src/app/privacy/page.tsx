@@ -57,7 +57,6 @@ export default function PrivacyPage() {
         <div className="flex flex-col gap-1 rounded-[20px] bg-beige px-[26px] py-6 text-sm leading-[1.8]">
           <b>お問い合わせ窓口</b>
           <span className="text-sub">{COMPANY.name}　{COMPANY.zip} {COMPANY.address}</span>
-          <span className="text-sub">TEL：{COMPANY.tel}（受付時間 {COMPANY.hours}）</span>
         </div>
         <p className="text-right text-[13px] text-label">制定日：2026年11月19日</p>
       </div>

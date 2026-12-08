@@ -59,7 +59,7 @@ export default function Home() {
                   {s.en}
                 </p>
                 <p className="text-[17px] font-black">{s.name}</p>
-                <p className="text-sm leading-[1.8] text-sub">説明テキストが入ります。</p>
+                <p className="text-sm leading-[1.8] text-sub">{s.summary}</p>
               </div>
             </Link>
           ))}
