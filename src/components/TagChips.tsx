@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
+import { navProps, type WorksNav } from "@/lib/works-nav";
 
 export type TagChip = { label: string; href: string; on: boolean; className: string; primary: boolean };
 
 const ROWS_H = 68;
 
-export function TagChips({ items, header, rowClassName }: { items: TagChip[]; header: React.ReactNode; rowClassName: string }) {
+export function TagChips({ items, header, rowClassName, nav }: { items: TagChip[]; header: React.ReactNode; rowClassName: string; nav?: WorksNav }) {
   const [open, setOpen] = useState(() => items.some(t => t.on && !t.primary));
   const box = useRef<HTMLDivElement>(null);
   const shown = open ? items : items.filter(t => t.primary);
@@ -41,8 +42,7 @@ export function TagChips({ items, header, rowClassName }: { items: TagChip[]; he
           {shown.map(t => (
             <Link
               key={t.label}
-              href={t.href}
-              scroll={false}
+              {...navProps(t.href, nav)}
               aria-pressed={t.on}
               className={`chip inline-flex h-[30px] items-center border-[1.5px] text-[13px] font-bold ${t.className}`}
             >

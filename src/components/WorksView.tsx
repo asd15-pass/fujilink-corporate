@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TagChips } from "@/components/TagChips";
 import { WorkThumb } from "@/components/ui";
+import { navProps, type WorksNav } from "@/lib/works-nav";
 import { CATEGORIES, INDUSTRIES, WORK_TAGS, type Work } from "@/lib/site";
 
 const PER_PAGE = 12;
@@ -26,10 +27,10 @@ export function worksHref(q: WorksQuery, page = 1) {
   for (const k of ["cat", "ind", "tag"] as const) if (q[k].length) sp.set(k, q[k].join(","));
   if (page > 1) sp.set("page", String(page));
   const s = sp.toString();
-  return s ? `/works?${s}` : "/works";
+  return s ? `/works/?${s}` : "/works/";
 }
 
-export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; page: number }) {
+export function WorksView({ works, q, page, nav }: { works: Work[]; q: WorksQuery; page: number; nav?: WorksNav }) {
   const filtered = works.filter(w =>
     (!q.cat.length || w.categories.some(c => q.cat.includes(c))) &&
     (!q.ind.length || q.ind.includes(w.industry)) && (!q.tag.length || q.tag.some(t => w.tags.includes(t))));
@@ -66,7 +67,7 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
               <span className="whitespace-nowrap text-[11px] leading-snug text-label">{g.note}</span>
             </div>
           );
-          if (g.key === "tag") return <TagChips key={g.key} items={tagItems} header={header} rowClassName={rowCls} />;
+          if (g.key === "tag") return <TagChips key={g.key} items={tagItems} header={header} rowClassName={rowCls} nav={nav} />;
           return (
             <div key={g.key} className={rowCls}>
               {header}
@@ -76,8 +77,7 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
                   return (
                     <Link
                       key={t}
-                      href={worksHref(toggle(g.key, t))}
-                      scroll={false}
+                      {...navProps(worksHref(toggle(g.key, t)), nav)}
                       aria-pressed={on}
                       className={`chip border-[1.5px] text-[13px] font-bold ${chipCls[g.key](on)}`}
                     >
@@ -93,7 +93,7 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
           <span>
             全{works.length}件中 <b className="text-[15px] text-navy">{filtered.length}件（{filtered.length ? `${(cur - 1) * PER_PAGE + 1}〜${(cur - 1) * PER_PAGE + shown.length}` : 0}件目）</b> を表示
           </span>
-          <Link href="/works" scroll={false} className="border-b border-current font-bold text-sub">条件をクリア</Link>
+          <Link {...navProps(worksHref({ cat: [], ind: [], tag: [] }), nav)} className="border-b border-current font-bold text-sub">条件をクリア</Link>
         </div>
       </div>
 
@@ -119,7 +119,7 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
           {pager.map(p => (
             <Link
               key={p.label}
-              href={worksHref(q, p.page)}
+              {...navProps(worksHref(q, p.page), nav, true)}
               aria-label={p.aria}
               aria-current={p.on ? "page" : undefined}
               className={`chip grid size-[42px] place-items-center rounded-full border-[1.5px] font-en text-[15px] font-bold [--chip-on:var(--color-navy)] ${p.on ? "[--chip-bg:var(--color-navy)] [--chip-fg:#fff] [--chip-bd:var(--color-navy)]" : "[--chip-bg:#fff] [--chip-hover-bg:#f1f2f4] [--chip-fg:var(--color-ink)] [--chip-bd:var(--color-num)]"}`}
