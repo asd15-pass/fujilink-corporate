@@ -37,10 +37,7 @@ export function WorksView({ works, q, page }: { works: Work[]; q: WorksQuery; pa
   const cur = Math.min(Math.max(1, page), pages);
   const shown = filtered.slice((cur - 1) * PER_PAGE, cur * PER_PAGE);
 
-  const toggle = (k: keyof WorksQuery, v: string): WorksQuery => {
-    if (q[k].includes(v)) return { ...q, [k]: q[k].filter(x => x !== v) };
-    return { ...q, [k]: k === "tag" ? [v] : [...q[k], v] };
-  };
+  const toggle = (k: keyof WorksQuery, v: string): WorksQuery => ({ ...q, [k]: q[k].includes(v) ? [] : [v] });
 
   const counts = new Map<string, number>();
   for (const w of works) for (const t of w.tags) counts.set(t, (counts.get(t) ?? 0) + 1);

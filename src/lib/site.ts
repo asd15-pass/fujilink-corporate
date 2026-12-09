@@ -21,7 +21,7 @@ export const SERVICES: Service[] = [
 export const TOP_SERVICES = ["interior", "sign", "display", "design"];
 
 export const INDUSTRIES = ["オフィス", "飲食", "物販", "商業施設", "ホテル", "アミューズメント", "ジム", "学校", "展示会"];
-export const CATEGORIES = ["店舗ディスプレイ", "看板・サイン", "内外装工事", "施工・修繕", "設計", "イベント企画・提案"];
+export const CATEGORIES = SERVICES.map(s => s.name);
 export const WORK_TAGS = [
   "装飾", "シート", "オブジェ", "看板", "壁面", "LED", "造作", "窓", "内装", "サイン", "幕", "床", "スロット", "アクリル", "ブース", "イベント", "設計", "カーペット", "風除室", "設備", "トイレ", "パネル", "塗装", "補修", "分煙", "エスカレーター",
 ];
