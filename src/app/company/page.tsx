@@ -122,18 +122,18 @@ export default function CompanyPage() {
         </Container>
       </div>
       <Container className="flex flex-col gap-7 py-[clamp(56px,7vw,96px)]">
-        <SectionHeading en="ACCESS" small>アクセス</SectionHeading>
+        <SectionHeading en="ACCESS" small sub="営業所">アクセス</SectionHeading>
         <iframe
-          title={`${COMPANY.name}の地図`}
-          src={`https://www.google.com/maps?q=${encodeURIComponent(COMPANY.address)}&output=embed`}
+          title={`${COMPANY.name} 営業所の地図`}
+          src={`https://www.google.com/maps?q=${encodeURIComponent(COMPANY.salesOffice.address)}&output=embed`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="aspect-[4/3] w-full rounded-[20px] border-0 md:aspect-[16/6]"
         />
         <div className="flex flex-col gap-1 text-sm leading-[1.8] text-sub">
-          <p>{COMPANY.zip} {COMPANY.address}</p>
+          <p>{COMPANY.salesOffice.zip} {COMPANY.salesOffice.address}</p>
           <p className="mt-2 font-bold text-ink">【電車・バスでお越しの場合】</p>
-          <p>東武スカイツリーライン「新田（しんでん）」駅 東口よりバスで約5分、「草加高校入口」バス停下車 徒歩4分。</p>
+          <p>東武スカイツリーライン 新田駅から徒歩4分</p>
         </div>
       </Container>
     </>

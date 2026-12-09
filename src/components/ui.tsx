@@ -15,11 +15,18 @@ export function RainbowDots({ className = "" }: { className?: string }) {
   );
 }
 
-export function SectionHeading({ children, as: Tag = "h2", small = false }: { en?: string; children: React.ReactNode; as?: "h2" | "h3"; small?: boolean }) {
+export function SectionHeading({ children, as: Tag = "h2", small = false, sub }: { en?: string; children: React.ReactNode; as?: "h2" | "h3"; small?: boolean; sub?: string }) {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       <RainbowDots />
       <Tag className={`font-black ${small ? "text-[clamp(24px,2.6vw,32px)]" : "text-[clamp(26px,3vw,36px)]"}`}>{children}</Tag>
+      {sub && (
+        <p className="flex items-center gap-3 text-sm text-sub">
+          <span aria-hidden="true">—</span>
+          {sub}
+          <span aria-hidden="true">—</span>
+        </p>
+      )}
     </div>
   );
 }
