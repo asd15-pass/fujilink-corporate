@@ -389,3 +389,45 @@ a:hover {
     animation: none;
   }
 }
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.lightbox[open] {
+  animation: lightbox-fade-in 250ms ease-out;
+}
+.lightbox[open]::backdrop {
+  animation: lightbox-fade-in 250ms ease-out;
+}
+.lightbox[open] img {
+  animation: lightbox-zoom-in 250ms ease-out;
+}
+.lightbox[data-closing] {
+  animation: lightbox-fade-out 200ms ease-in forwards;
+}
+.lightbox[data-closing]::backdrop {
+  animation: lightbox-fade-out 200ms ease-in forwards;
+}
+.lightbox[data-closing] img {
+  animation: lightbox-zoom-out 200ms ease-in forwards;
+}
+@keyframes lightbox-fade-in {
+  from { opacity: 0; }
+}
+@keyframes lightbox-fade-out {
+  to { opacity: 0; }
+}
+@keyframes lightbox-zoom-in {
+  from { transform: scale(0.96); }
+}
+@keyframes lightbox-zoom-out {
+  to { transform: scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox::backdrop,
+  .lightbox img {
+    animation: none !important;
+  }
+}

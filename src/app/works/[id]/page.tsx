@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, PageHero, Placeholder, SectionHeading, WorkThumb } from "@/components/ui";
-import { asset } from "@/lib/paths";
+import { WorkGallery } from "@/components/WorkGallery";
 import { WORKS } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -37,39 +36,15 @@ export default async function WorkDetailPage({ params }: PageProps<"/works/[id]"
         </div>
         <div className="flex flex-col gap-4">
           {work.mainPhoto ? (
-            <div className="relative aspect-[16/8] overflow-hidden rounded-[20px]">
-              <Image
-                src={asset(work.mainPhoto)}
-                alt={work.title}
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes="(min-width: 1112px) 1072px, 100vw"
-                className="object-cover"
-              />
-            </div>
+            <WorkGallery title={work.title} mainPhoto={work.mainPhoto} subPhotos={work.subPhotos} />
           ) : (
-            <Placeholder label="［メイン写真］" className="aspect-[16/8] rounded-[20px]" />
+            <>
+              <Placeholder label="［メイン写真］" className="aspect-[16/8] rounded-[20px]" />
+              <div className="grid grid-cols-3 gap-[clamp(8px,1.4vw,16px)]">
+                {["施工前", "施工後", "サブ写真"].map(l => <Placeholder key={l} label={`［${l}］`} className="aspect-[4/3] rounded-xl text-xs" />)}
+              </div>
+            </>
           )}
-          {work.subPhotos.length > 0 ? (
-            <div className="grid grid-cols-3 gap-[clamp(8px,1.4vw,16px)]">
-              {work.subPhotos.map((src, i) => (
-                <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                  <Image
-                    src={asset(src)}
-                    alt={`${work.title}（${i + 1}）`}
-                    fill
-                    sizes="(min-width: 768px) 340px, 33vw"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          ) : !work.mainPhoto ? (
-            <div className="grid grid-cols-3 gap-[clamp(8px,1.4vw,16px)]">
-              {["施工前", "施工後", "サブ写真"].map(l => <Placeholder key={l} label={`［${l}］`} className="aspect-[4/3] rounded-xl text-xs" />)}
-            </div>
-          ) : null}
         </div>
         <section className="flex flex-col gap-5">
           <SectionHeading en="OUTLINE" small>案件概要</SectionHeading>
