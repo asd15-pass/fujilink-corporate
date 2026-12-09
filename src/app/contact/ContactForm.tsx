@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { BASE_PATH } from "@/lib/paths";
 
 type Field = {
   name: string;
@@ -112,6 +113,8 @@ export function ContactForm({ initialKind = 0 }: { initialKind?: number }) {
   const [agree, setAgree] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [counts, setCounts] = useState<Record<string, number>>({});
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
   const fields = kind === RECRUIT_KIND ? RECRUIT_FIELDS : INQUIRY_FIELDS;
 
   function changeKind(i: number) {
@@ -130,7 +133,7 @@ export function ContactForm({ initialKind = 0 }: { initialKind?: number }) {
     });
   }
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const next: Record<string, string> = {};
@@ -145,9 +148,23 @@ export function ContactForm({ initialKind = 0 }: { initialKind?: number }) {
       }
     }
     setErrors(next);
-    if (Object.keys(next).length || !agree) return;
-    // TODO: send to the mail/API endpoint once decided (auto-reply + spam protection).
-    router.push("/contact/thanks");
+    if (Object.keys(next).length || !agree || sending) return;
+    data.set("agree", "1");
+    setSending(true);
+    setSendError("");
+    try {
+      const res = await fetch(`${BASE_PATH}/api/contact.php`, { method: "POST", body: data });
+      const body = await res.json().catch(() => null);
+      if (res.ok && body?.ok) {
+        router.push("/contact/thanks");
+        return;
+      }
+      if (body?.errors) setErrors(body.errors);
+      setSendError(body?.message ?? "送信できませんでした。時間をおいて、もう一度お試しください。");
+    } catch {
+      setSendError("送信できませんでした。時間をおいて、もう一度お試しください。");
+    }
+    setSending(false);
   }
 
   return (
@@ -220,12 +237,14 @@ export function ContactForm({ initialKind = 0 }: { initialKind?: number }) {
         </span>
         <Badge required />
       </label>
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      {sendError && <p role="alert" className="text-center text-sm font-bold text-accent">{sendError}</p>}
       <button
         type="submit"
-        disabled={!agree}
+        disabled={!agree || sending}
         className="w-full max-w-[360px] self-center rounded-full bg-navy py-[17px] text-base font-bold text-white transition-colors duration-300 ease-out hover:bg-navy-hover disabled:cursor-not-allowed disabled:bg-disabled disabled:hover:bg-disabled"
       >
-        送信する
+        {sending ? "送信中…" : "送信する"}
       </button>
     </form>
   );
