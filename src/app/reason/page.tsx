@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ReasonIcon } from "@/components/ReasonIcon";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
+import { VoiceSlider } from "@/components/VoiceSlider";
 import { asset } from "@/lib/paths";
 import { REASONS } from "@/lib/site";
 
@@ -13,13 +14,82 @@ const NUMBERS = [
   { v: "80", u: "%", t: "リピート率" },
 ];
 
-const VOICE = [
-  ["ご依頼内容", "店舗外装工事：窓装飾、外看板の提案&設置"],
-  ["依頼前のお困りごと", "テナントルールもあり、どのような装飾が出来るか困っていた"],
-  ["FUJI LINKを選んだ決め手", "予算、条件も含めて出来る限りの内容を考えて頂けたこと。"],
-  ["良かった点", "外装に関して、求めていたご提案を条件内で頂けた点。やり取り〜施工に至るまでも特に不満点は無かった。"],
-  ["満足度（5段階）", "[5]大変満足"],
-  ["どんな方におすすめしたいか", "内装や外装に関して、やりたいイメージはあるが実際どのようにしたら良いかわからずに考えている方。"],
+type Voice = {
+  name: string;
+  badge: string;
+  rating: number;
+  photos: [string, string][];
+  qa: [string, string][];
+};
+
+const VOICES: Voice[] = [
+  {
+    name: "印刷会社様",
+    badge: "パーテーション工事",
+    rating: 5,
+    photos: [
+      ["/works/001-main.webp", "すりガラス調のパーテーションで仕切った会議室"],
+      ["/works/001-sub1.webp", "給湯室に設置したロールカーテン"],
+      ["/works/001-sub2.webp", "新たに造作したドア"],
+    ],
+    qa: [
+      ["ご依頼内容", "オフィス移転に伴う、会議室のパーテーション工事・新規ドア造作"],
+      ["依頼前のお困りごと", "オフィスの移転にあたり、限られたスペースの中でプライバシーを確保しつつ、明るく開放感のある会議室や執務エリアをどのように区切るか悩んでいました。"],
+      ["FUJI LINKを選んだ決め手", "こちらの要望を丁寧にヒアリングしてくださり、レイアウトやデザイン（すりガラス調のパーテーションやフロアデザインなど）について、機能性と見栄えを両立した的確なご提案をいただけたことです。価格面やスケジュールの柔軟さも決め手となりました。"],
+      ["良かった点", "問い合わせや打合せ時の対応がとてもスピーディで丁寧でした。仕上がりも非常に綺麗で、すりガラスパーテーションのおかげで採光を保ちながらシックで清潔感のある空間になり、社内・来客ともに大変評判が良いです。細かい収まり部分まで綺麗に仕上げていただき感謝しております。"],
+      ["どんな方におすすめしたいか", "オフィスの新規開設や移転を検討されている企業様、デザイン性と機能性の両方をこだわりたい方、親身に相談に乗ってくれる施工業者をお探しの方に強くオススメしたいです。"],
+    ],
+  },
+  {
+    name: "Your Gym 福田様",
+    badge: "店舗外装工事",
+    rating: 5,
+    photos: [
+      ["/works/002-sub3.webp", "Your Gymの突き出しフラッグ看板"],
+      ["/works/002-sub2.webp", "ベランダに取り付けた特注の金属器具"],
+      ["/works/002-sub1.webp", "窓シートを施工したビル外観"],
+    ],
+    qa: [
+      ["ご依頼内容", "店舗外装工事：窓装飾、外看板の提案&設置"],
+      ["依頼前のお困りごと", "テナントルールもあり、どのような装飾が出来るか困っていた"],
+      ["FUJI LINKを選んだ決め手", "予算、条件も含めて出来る限りの内容を考えて頂けたこと。"],
+      ["良かった点", "外装に関して、求めていたご提案を条件内で頂けた点。やり取り〜施工に至るまでも特に不満点は無かった。"],
+      ["どんな方におすすめしたいか", "内装や外装に関して、やりたいイメージはあるが実際どのようにしたら良いかわからずに考えている方。"],
+    ],
+  },
+  {
+    name: "展示会ブース施工のお客様",
+    badge: "ブース装飾",
+    rating: 5,
+    photos: [
+      ["/works/005-main.webp", "シート装飾を施工した展示会ブースの全景"],
+      ["/works/005-sub1.webp", "ブース壁面のシート装飾"],
+      ["/works/005-sub2.webp", "受付カウンターのシート装飾"],
+    ],
+    qa: [
+      ["ご依頼内容", "エンドユーザー様の展示会出展に伴う、ブース装飾。"],
+      ["依頼前のお困りごと", "デザインは弊社でも行えるのですが、施工ができる会社の伝手がなかった為、困っておりました。"],
+      ["FUJI LINKを選んだ決め手", "こちらの不明な点や、エンドユーザー様が求めている点を汲み取ってくれ、施工〜撤去まで一貫して対応頂ける点。"],
+      ["良かった点", "お打ち合わせから、全体の予算やできる事・できない事など、全面的にサポートしてくれた為、安心してお任せする事ができた点です。"],
+      ["どんな方におすすめしたいか", "展示会に限らず、設計から一貫してサービス提供されているそうなので、こんな事できますか？の漠然とした相談にも乗ってくれるので、困ったらぜひ一度相談してみて下さい。"],
+    ],
+  },
+  {
+    name: "GLOVE CAMP463様",
+    badge: "看板制作・設置",
+    rating: 5,
+    photos: [
+      ["/works/006-sub1.webp", "GLOVE CAMP463のLEDチャンネル文字看板"],
+      ["/works/006-sub3.webp", "店舗に設置した袖看板"],
+      ["/works/006-main.webp", "看板を設置した店舗の外観"],
+    ],
+    qa: [
+      ["ご依頼内容", "電飾看板・袖看板の制作と設置"],
+      ["依頼前のお困りごと", "新規店舗のため、意匠と視認性のある看板を設置したかった。"],
+      ["FUJI LINKを選んだ決め手", "知り合いにご紹介頂き、依頼致しました。"],
+      ["良かった点", "丁寧に確認しながら施工して頂けました。"],
+    ],
+  },
 ];
 
 export default function ReasonPage() {
@@ -66,41 +136,41 @@ export default function ReasonPage() {
       </div>
       <Container className="flex flex-col gap-8 py-[clamp(56px,7vw,96px)]">
         <SectionHeading en="VOICE" small>お客様の声</SectionHeading>
-        <article className="flex flex-col gap-[clamp(24px,3vw,40px)] rounded-[20px] border-2 border-line bg-white p-[clamp(20px,3.4vw,40px)] md:flex-row">
-          <div className="flex w-full shrink-0 flex-col gap-2.5 md:w-[360px]">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
-              <Image src={asset("/works/002-sub3.webp")} alt="Your Gymの突き出しフラッグ看板" fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              {[
-                ["/works/002-sub2.webp", "ベランダに取り付けた特注の金属器具"],
-                ["/works/002-sub1.webp", "窓シートを施工したビル外観"],
-              ].map(([src, alt]) => (
-                <div key={src} className="relative aspect-square overflow-hidden rounded-2xl">
-                  <Image src={asset(src)} alt={alt} fill sizes="(min-width: 768px) 175px, 50vw" className="object-cover" />
+        <VoiceSlider
+          label="お客様の声"
+          slides={VOICES.map(v => (
+            <article key={v.name} className="flex flex-col gap-[clamp(24px,3vw,40px)] rounded-[20px] border-2 border-line bg-white p-[clamp(20px,3.4vw,40px)] md:flex-row">
+              <div className="grid w-full shrink-0 grid-cols-3 gap-2.5 md:w-[360px] md:grid-cols-2 md:self-start">
+                <div className="relative col-span-2 row-span-2 overflow-hidden rounded-[20px] md:row-span-1 md:aspect-[4/3]">
+                  <Image src={asset(v.photos[0][0])} alt={v.photos[0][1]} fill sizes="(min-width: 768px) 360px, 66vw" className="object-cover" />
                 </div>
-              ))}
-            </div>
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex flex-wrap items-center gap-3 border-b border-line pb-4">
-              <h3 className="text-[22px] font-bold">Your Gym 福田様</h3>
-              <span className="rounded-md border border-[#f6c9a5] bg-[#fdeadb] px-2 py-0.5 text-xs font-bold text-[#7a3f12]">店舗外装工事</span>
-              <span className="text-lg leading-none tracking-[.06em] text-yellow" role="img" aria-label="評価 5段階中5">★★★★★</span>
-            </div>
-            <dl>
-              {VOICE.map(([q, a], i) => (
-                <div key={q} className="flex flex-col gap-1.5 border-b border-line py-4 last:border-b-0">
-                  <dt className="flex items-center gap-2.5 text-sm font-bold">
-                    <span className="grid size-[22px] shrink-0 place-items-center rounded-full bg-[#00b8ee] font-en text-xs text-white">{i + 1}</span>
-                    {q}
-                  </dt>
-                  <dd className="pl-8 text-[15px] leading-[1.9] text-sub">{a}</dd>
+                {v.photos.slice(1).map(([src, alt]) => (
+                  <div key={src} className="relative aspect-square overflow-hidden rounded-2xl">
+                    <Image src={asset(src)} alt={alt} fill sizes="(min-width: 768px) 175px, 33vw" className="object-cover" />
+                  </div>
+                ))}
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col">
+                <div className="flex flex-wrap items-center gap-3 border-b border-line pb-4">
+                  <h3 className="text-[22px] font-bold">{v.name}</h3>
+                  <span className="rounded-md border border-[#f6c9a5] bg-[#fdeadb] px-2 py-0.5 text-xs font-bold text-[#7a3f12]">{v.badge}</span>
+                  <span className="text-lg leading-none tracking-[.06em] text-yellow" role="img" aria-label={`評価 5段階中${v.rating}`}>{"★".repeat(v.rating)}</span>
                 </div>
-              ))}
-            </dl>
-          </div>
-        </article>
+                <dl>
+                  {v.qa.map(([q, a], i) => (
+                    <div key={q} className="flex flex-col gap-1.5 py-2">
+                      <dt className="flex items-center gap-2.5 text-sm font-bold">
+                        <span className="grid size-[22px] shrink-0 place-items-center rounded-full bg-[#00b8ee] font-en text-xs text-white">{i + 1}</span>
+                        {q}
+                      </dt>
+                      <dd className="pl-8 text-[15px] text-sub">{a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </article>
+          ))}
+        />
       </Container>
     </>
   );
