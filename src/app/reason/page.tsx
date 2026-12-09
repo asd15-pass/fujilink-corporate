@@ -4,7 +4,7 @@ import { ReasonIcon } from "@/components/ReasonIcon";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
 import { VoiceSlider } from "@/components/VoiceSlider";
 import { asset } from "@/lib/paths";
-import { REASONS } from "@/lib/site";
+import { REASONS, WORKS } from "@/lib/site";
 
 export const metadata: Metadata = { title: "選ばれる理由" };
 
@@ -15,7 +15,7 @@ const NUMBERS = [
 ];
 
 type Voice = {
-  name: string;
+  workId: string;
   badge: string;
   rating: number;
   photos: [string, string][];
@@ -24,7 +24,7 @@ type Voice = {
 
 const VOICES: Voice[] = [
   {
-    name: "印刷会社様",
+    workId: "1",
     badge: "パーテーション工事",
     rating: 5,
     photos: [
@@ -41,7 +41,7 @@ const VOICES: Voice[] = [
     ],
   },
   {
-    name: "Your Gym 福田様",
+    workId: "2",
     badge: "店舗外装工事",
     rating: 5,
     photos: [
@@ -58,7 +58,7 @@ const VOICES: Voice[] = [
     ],
   },
   {
-    name: "展示会ブース施工のお客様",
+    workId: "5",
     badge: "ブース装飾",
     rating: 5,
     photos: [
@@ -75,7 +75,7 @@ const VOICES: Voice[] = [
     ],
   },
   {
-    name: "GLOVE CAMP463様",
+    workId: "6",
     badge: "看板制作・設置",
     rating: 5,
     photos: [
@@ -88,6 +88,23 @@ const VOICES: Voice[] = [
       ["依頼前のお困りごと", "新規店舗のため、意匠と視認性のある看板を設置したかった。"],
       ["FUJI LINKを選んだ決め手", "知り合いにご紹介頂き、依頼致しました。"],
       ["良かった点", "丁寧に確認しながら施工して頂けました。"],
+    ],
+  },
+  {
+    workId: "7",
+    badge: "内装工事",
+    rating: 5,
+    photos: [
+      ["/works/007-main.webp", "ブルーのアクセントクロスを取り入れたオフィス"],
+      ["/works/007-sub1.webp", "木目調の柱が並ぶオフィスの内装"],
+      ["/works/007-sub3.webp", "地下の倉庫兼自社工場の内装"],
+    ],
+    qa: [
+      ["ご依頼内容", "内装工事一式\n※図面やパースのご依頼も致しました。"],
+      ["依頼前のお困りごと", "内装工事をしてもらう業者や職人はいるが、図面やパースまで一式で受けてくれる業者がなかった。"],
+      ["FUJI LINKを選んだ決め手", "対応の早さや、大手の店舗会社での工事実績"],
+      ["良かった点", "対応のスピードが良く、夜間での打ち合わせも対応頂いた。"],
+      ["どんな方におすすめしたいか", "店舗開業の方などで一社完結したいお客様はオープンの広告チラシやメニュー、看板までサポート頂けるのでオススメしたい。"],
     ],
   },
 ];
@@ -139,7 +156,7 @@ export default function ReasonPage() {
         <VoiceSlider
           label="お客様の声"
           slides={VOICES.map(v => (
-            <article key={v.name} className="flex flex-col gap-[clamp(24px,3vw,40px)] rounded-[20px] border-2 border-line bg-white p-[clamp(20px,3.4vw,40px)] md:flex-row">
+            <article key={v.workId} className="flex flex-col gap-[clamp(24px,3vw,40px)] rounded-[20px] border-2 border-line bg-white p-[clamp(20px,3.4vw,40px)] md:flex-row">
               <div className="grid w-full shrink-0 grid-cols-3 gap-2.5 md:w-[360px] md:grid-cols-2 md:self-start">
                 <div className="relative col-span-2 row-span-2 overflow-hidden rounded-[20px] md:row-span-1 md:aspect-[4/3]">
                   <Image src={asset(v.photos[0][0])} alt={v.photos[0][1]} fill sizes="(min-width: 768px) 360px, 66vw" className="object-cover" />
@@ -152,7 +169,7 @@ export default function ReasonPage() {
               </div>
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex flex-wrap items-center gap-3 border-b border-line pb-4">
-                  <h3 className="text-[22px] font-bold">{v.name}</h3>
+                  <h3 className="text-[22px] font-bold">{WORKS.find(w => w.id === v.workId)?.title}</h3>
                   <span className="rounded-md border border-[#f6c9a5] bg-[#fdeadb] px-2 py-0.5 text-xs font-bold text-[#7a3f12]">{v.badge}</span>
                   <span className="text-lg leading-none tracking-[.06em] text-yellow" role="img" aria-label={`評価 5段階中${v.rating}`}>{"★".repeat(v.rating)}</span>
                 </div>
@@ -163,7 +180,7 @@ export default function ReasonPage() {
                         <span className="grid size-[22px] shrink-0 place-items-center rounded-full bg-[#00b8ee] font-en text-xs text-white">{i + 1}</span>
                         {q}
                       </dt>
-                      <dd className="pl-8 text-[15px] text-sub">{a}</dd>
+                      <dd className="whitespace-pre-line pl-8 text-[15px] text-sub">{a}</dd>
                     </div>
                   ))}
                 </dl>
