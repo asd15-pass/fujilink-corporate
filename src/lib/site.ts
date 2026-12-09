@@ -551,6 +551,8 @@ export const COMPANY = {
   salesOffice: {
     zip: "〒340-0053",
     address: "埼玉県草加市旭町3丁目4-15 青木ビル101",
+    // Google Maps only resolves the building as a place when the room number is left out.
+    mapQuery: "青木ビル 埼玉県草加市旭町3丁目4-15",
   },
 };
 

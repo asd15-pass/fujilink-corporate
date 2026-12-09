@@ -125,7 +125,7 @@ export default function CompanyPage() {
         <SectionHeading en="ACCESS" small sub="営業所">アクセス</SectionHeading>
         <iframe
           title={`${COMPANY.name} 営業所の地図`}
-          src={`https://www.google.com/maps?q=${encodeURIComponent(COMPANY.salesOffice.address)}&output=embed`}
+          src={`https://www.google.com/maps?q=${encodeURIComponent(COMPANY.salesOffice.mapQuery)}&output=embed`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="aspect-[4/3] w-full rounded-[20px] border-0 md:aspect-[16/6]"
