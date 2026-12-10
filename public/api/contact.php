@@ -1,5 +1,5 @@
 <?php
-// お問い合わせフォームの送信先。PHP 7.4 以上で動く書き方にしています。
+// お問い合わせフォームの送信先。PHP 7.3 以上で動く書き方にしています。
 
 const MAIL_TO = 'info@fujilink.co.jp';
 const MAIL_FROM = 'info@fujilink.co.jp';
