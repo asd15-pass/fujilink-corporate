@@ -18,9 +18,9 @@ export default function Home() {
   return (
     <>
       <HeroLoader />
-      {/* Spec §6: PC 1440 → 1670px art, left -115 / top -124 in a 900px frame; SP 390 → 782px at top 11 in 560px. Scaled by viewport width. */}
+      {/* Spec §6: PC 1440 → 1670px art, left -115 / top -124 in a 900px frame; SP 390 → 782px in 560px, raised 20px above the top instead of the spec's 11px down, so no cream strip shows above it. Scaled by viewport width. */}
       <section className="relative h-[143.6vw] overflow-hidden bg-[linear-gradient(#f6eedd_50%,#9fd3cf_50%)] md:h-[62.5vw]">
-        <HeroIllustration className="absolute left-1/2 top-[2.82vw] w-[200.5vw] -translate-x-1/2 md:top-[-8.61vw] md:w-[115.97vw]" />
+        <HeroIllustration className="absolute left-1/2 top-[-5vw] w-[200.5vw] -translate-x-1/2 md:top-[-8.61vw] md:w-[115.97vw]" />
         <div className="absolute inset-x-6 top-5 z-10 hidden h-16 items-center justify-between rounded-full bg-white/95 px-7 shadow-[0_4px_20px_rgba(0,0,0,.08)] md:flex">
           <Logo />
           <NavLinks className="!gap-[26px]" />
