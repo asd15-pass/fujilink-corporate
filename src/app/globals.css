@@ -6,7 +6,7 @@
   --color-sub: #555b66;
   --color-label: #8a8f99;
   --color-num: #c9cfd6;
-  --color-base: #ffffff;
+  --color-surface: #ffffff;
   --color-cream: #fff8dc;
   --color-beige: #fff8dc;
   --color-ph: #f3efe6;
@@ -39,7 +39,7 @@ html {
 }
 
 body {
-  background: var(--color-base);
+  background: var(--color-surface);
   color: var(--color-ink);
 }
 

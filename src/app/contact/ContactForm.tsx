@@ -73,7 +73,7 @@ function Badge({ required }: { required: boolean }) {
     : <span className="rounded bg-line px-1.5 py-0.5 text-[11px] text-sub">任意</span>;
 }
 
-const inputCls = "rounded-[10px] border-[1.5px] border-input bg-base px-3.5 text-[15px] text-ink outline-none focus:border-navy";
+const inputCls = "rounded-[10px] border-[1.5px] border-input bg-surface px-3.5 text-[15px] text-ink outline-none focus:border-navy";
 
 function Pills({ name, options, value, onChange }: { name: string; options: string[]; value: number | null; onChange: (i: number) => void }) {
   return (

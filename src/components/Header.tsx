@@ -77,7 +77,7 @@ export function Header() {
         </div>
       </header>
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-base md:hidden" role="dialog" aria-modal="true" aria-label="メニュー">
+        <div className="fixed inset-0 z-50 flex flex-col bg-surface md:hidden" role="dialog" aria-modal="true" aria-label="メニュー">
           <div className="flex h-[68px] items-center justify-between border-b border-line px-5">
             <Logo />
             <button type="button" className="p-2.5 text-2xl leading-none text-navy" aria-label="メニューを閉じる" onClick={() => setOpen(false)}>
