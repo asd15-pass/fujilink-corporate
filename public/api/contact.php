@@ -1,7 +1,7 @@
 <?php
 // お問い合わせフォームの送信先。PHP 7.3 以上で動く書き方にしています。
 
-const MAIL_TO = 'ueno@alchemy-lab.jp';
+const MAIL_TO = 'info@fujilink.co.jp';
 const MAIL_FROM = 'info@fujilink.co.jp';
 const MAIL_FROM_NAME = '株式会社FUJI LINK';
 const SITE_NAME = '株式会社FUJI LINK';
